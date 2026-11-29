@@ -9,8 +9,13 @@ load_dotenv()
 KIPRIS_API_KEY = os.getenv("KIPRIS_API_KEY")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
-# 환경별 분리를 위해 env로 분리. 미지정 시 기존 경로 유지.
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./patents.db")
+# 환경별 분리를 위해 env로 분리. Vercel 서버리스는 /tmp 쓰기만 가능.
+if os.getenv("VERCEL") == "1":
+    default_db = "sqlite:////tmp/patents.db"
+else:
+    default_db = "sqlite:///./patents.db"
+
+DATABASE_URL = os.getenv("DATABASE_URL", default_db)
 
 # CORS 허용 오리진: 쉼표 구분 리스트. 기본 "*" (개발 편의).
 # 배포 시 CORS_ORIGINS="https://app.example.com,https://admin.example.com" 형태로 제한.

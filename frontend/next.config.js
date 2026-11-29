@@ -1,11 +1,26 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // 백엔드 API 프록시 (CORS 우회)
   async rewrites() {
     return [
       {
-        source: "/api/:path*",
-        destination: `${process.env.BACKEND_URL || "http://127.0.0.1:8000"}/:path*`,
+        source: "/search",
+        destination: "/api/search",
+      },
+      {
+        source: "/analyze",
+        destination: "/api/analyze",
+      },
+      {
+        source: "/trend",
+        destination: "/api/trend",
+      },
+      {
+        source: "/patent/:path*",
+        destination: "/api/patent/:path*",
+      },
+      {
+        source: "/similarity",
+        destination: "/api/similarity",
       },
     ];
   },
