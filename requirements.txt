@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+requests
+xmltodict
+openai
+python-dotenv
+numpy
+faiss-cpu
+slowapi>=0.1.9
